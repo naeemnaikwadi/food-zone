@@ -13,17 +13,18 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
          <img
             src={img}
             alt=""
-            className="w-auto h-[130px]  hover:scale-110 cursor-grab transition-all duration-500 ease-in-out "
+            className="w-auto h-[130px] cursor-grab transition-all duration-500 ease-in-out "
          />
          <div className="flex justify-between text-sm">
             <h2>{name}</h2>
-            <span className="text-yellow ">₹{price}</span>
+            
          </div>
          <p className="text-sm font-normal">{desc.slice(0, 40)}...</p>
          <div className="flex justify-between ">
-            <span className="flex items-center justify-center">
+            {/* <span className="flex items-center justify-center">
                <AiFillStar className="mr-1 text-yellow" /> {rating}
-            </span>
+            </span> */}
+            <span className="text-yellow ">₹{price}</span>
 
             {/* Add to Cart */}
             <button
@@ -32,7 +33,7 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
                   handleToast(name);
                }}
                className="p-1 text-sm text-white rounded-lg bg-yellow hover:text-black">
-               Add to cart
+               Add +
             </button>
          </div>
       </div>

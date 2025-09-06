@@ -18,20 +18,18 @@ const FoodItems = () => {
                </h1>
             </span>
             <div className="flex flex-wrap justify-center gap-10 lg:mx-20">
-               {FoodData.map((food) => {
-                  return (
-                     <FoodCard
-                        key={food.id}
-                        id={food.id}
-                        name={food.name}
-                        price={food.price}
-                        desc={food.desc}
-                        rating={food.rating}
-                        img={food.img}
-                        handleToast={handleToast}
-                     />
-                  );
-               })}
+               {FoodData.slice(0, 8).map((food) => (
+                  <FoodCard
+                     key={food.id}
+                     id={food.id}
+                     name={food.name}
+                     price={food.price}
+                     desc={food.desc}
+                     rating={food.rating}
+                     img={food.img}
+                     handleToast={handleToast}
+                  />
+               ))}
             </div>
          </div>
       </>

@@ -15,7 +15,7 @@ const Home = () => {
       <>
          <Navbar />
          <Hero />
-         <Join />
+         {/* <Join /> */}
          <FoodItems />
          <Features />
          <Team />

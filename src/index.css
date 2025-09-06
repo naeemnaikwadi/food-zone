@@ -9,3 +9,12 @@
    font-family: "Poppins", sans-serif;
 }
 
+/* index.css or global.css */
+::-webkit-scrollbar {
+   width: 6px;
+ }
+ ::-webkit-scrollbar-thumb {
+   background: #eab308; /* yellow */
+   border-radius: 10px;
+ }
+ 

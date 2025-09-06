@@ -25,7 +25,7 @@ const Hero = () => {
                   <span className="font-semibold text-yellow">Food Zone</span>,
                   where every bite is a delight!"
                </p>
-               <form action="" className="flex items-start mt-8 space-x-2">
+               {/* <form action="" className="flex items-start mt-8 space-x-2">
                   <div>
                      <input
                         className="flex w-full px-3 py-2 text-sm bg-transparent border rounded-md border-black/30 placeholder:text-gray-600 focus:outline-none focus:ring-1 focus:ring-black/30 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
@@ -43,7 +43,7 @@ const Hero = () => {
                         Search
                      </button>
                   </div>
-               </form>
+               </form> */}
             </div>
 
             <div className="relative px-2 lg:col-span-5 xl:col-span-6 lg:mb-9">

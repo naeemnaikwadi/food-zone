@@ -1,4 +1,6 @@
 import React from "react";
+import logo from "../assets/images/logo-removebg-preview.png";
+
 
 const Footer = () => {
    return (
@@ -9,7 +11,7 @@ const Footer = () => {
                   <a href="#">
                      <div className="inline-flex items-center">
                         <span className="ml-4 text-lg font-bold">
-                           Food <span className="text-yellow">Zone</span>
+                           Meraki <span className="text-yellow uppercase">Bistor</span>
                         </span>
                      </div>
                   </a>
