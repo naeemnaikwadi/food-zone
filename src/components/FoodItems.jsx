@@ -10,27 +10,25 @@ const FoodItems = () => {
    return (
       <>
          <Toaster position="top-center" reverseOrder={false} />
-         <div className="py-5">
-            <span className="flex items-center justify-center lg:w-full lg:h[100vw] lg:my-14">
-               <h1 className="text-2xl font-bold lg:text-5xl">
-                  Find the <span className="font-serif text-yellow">Best</span>{" "}
-                  food
-               </h1>
-            </span>
-            <div className="flex flex-wrap justify-center gap-10 lg:mx-20">
-               {FoodData.slice(0, 8).map((food) => (
-                  <FoodCard
-                     key={food.id}
-                     id={food.id}
-                     name={food.name}
-                     price={food.price}
-                     desc={food.desc}
-                     rating={food.rating}
-                     img={food.img}
-                     handleToast={handleToast}
-                  />
-               ))}
-            </div>
+         <div className="px-2 py-10 md:px-0">
+            <h1 className="text-3xl text-center lg:text-5xl">
+               Find the <span className="font-serif text-blue">Best</span>{" "}
+               Food For You
+            </h1>
+         </div>
+         <div className="flex flex-wrap justify-center gap-10 lg:mx-20">
+            {FoodData.slice(0, 8).map((food) => (
+               <FoodCard
+                  key={food.id}
+                  id={food.id}
+                  name={food.name}
+                  price={food.price}
+                  desc={food.desc}
+                  rating={food.rating}
+                  img={food.img}
+                  handleToast={handleToast}
+               />
+            ))}
          </div>
       </>
    );

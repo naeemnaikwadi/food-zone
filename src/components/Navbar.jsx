@@ -27,12 +27,12 @@ const Navbar = () => {
 </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex lg:items-center lg:space-x-10">
+        <div className="flex lg:flex lg:items-center lg:space-x-10">
           {menuItems.map((item) => (
             <Link
               key={item.name}
               to={item.href}
-              className="text-sm font-semibold text-gray-700 transition-colors duration-200 hover:text-yellow-500"
+              className="text-sm font-semibold text-gray-700 ml-10 transition-colors duration-200 hover:text-blue"
             >
               {item.name}
             </Link>
@@ -43,7 +43,7 @@ const Navbar = () => {
         <div className="flex items-center space-x-4">
           {/* Cart */}
           <Link to="/cart" className="relative">
-            <FaShoppingCart className="text-xl sm:text-2xl text-gray-700 hover:text-yellow-500 transition" />
+            <FaShoppingCart className="text-xl sm:text-2xl text-gray-700 hover:text-blue transition" />
             {/* Example badge */}
             <span className="absolute -top-2 -right-2 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-500 rounded-full">
               2
@@ -52,14 +52,6 @@ const Navbar = () => {
 
           {/* Sign in */}
           
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 text-gray-700 rounded-md hover:bg-gray-100 transition"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
       </div>
 
@@ -79,7 +71,7 @@ const Navbar = () => {
             ))}
 
             <Link to="/signIn" onClick={() => setIsMenuOpen(false)}>
-              <button className="w-full px-4 py-2 mt-2 text-sm font-semibold text-black rounded-lg bg-yellow-400 hover:bg-black hover:text-white transition">
+              <button className="w-full px-4 py-2 mt-2 text-sm font-semibold text-white rounded-lg bg-blue hover:bg-blue transition">
                 Sign in
               </button>
             </Link>

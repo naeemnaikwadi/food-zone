@@ -7,7 +7,7 @@ const Team = () => {
             <div className="max-w-3xl mx-auto text-center">
                <h2 className="text-3xl font-bold leading-tight text-black sm:text-4xl lg:text-5xl lg:leading-tight">
                   People who made it{" "}
-                  <span className="font-serif text-yellow">successful</span>
+                  <span className="font-serif text-blue">successful</span>
                </h2>
                <p className="max-w-2xl mx-auto mt-4 text-xl text-gray-600">
                   Behind the success of our website is a dynamic team of

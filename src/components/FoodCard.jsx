@@ -8,7 +8,7 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
 
    return (
       <div
-         className="font-bold w-[250px] bg-white p-5 flex flex-col rounded-2xl gap-2 shadow-xl
+         className="font-bold w-[250px] bg-white border p-5 flex flex-col rounded-2xl gap-2 shadow-xl
       ">
          <img
             src={img}
@@ -24,7 +24,7 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
             {/* <span className="flex items-center justify-center">
                <AiFillStar className="mr-1 text-yellow" /> {rating}
             </span> */}
-            <span className="text-yellow ">₹{price}</span>
+            <span className="text-blue ">₹{price}</span>
 
             {/* Add to Cart */}
             <button
@@ -32,7 +32,8 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
                   dispatch(addToCart({ id, name, price, rating, img, qty: 1 }));
                   handleToast(name);
                }}
-               className="p-1 text-sm text-white rounded-lg bg-yellow hover:text-black">
+               style={{ background: "#8b221c" }}
+               className="p-1 text-sm text-white rounded-lg bg-yellow hover:opacity-90">
                Add +
             </button>
          </div>

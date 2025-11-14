@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Scrollbars } from "react-custom-scrollbars-2";
 import { useSelector } from "react-redux";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -9,6 +11,17 @@ import CartItems from "../components/CartItems";
 
 const Cart = () => {
    const cartItems = useSelector((state) => state.cart.cart);
+   const [form, setForm] = useState({
+      name: "",
+      address: "",
+      phone: "",
+      altPhone: "",
+      notes: "",
+      city: "",
+      state: "",
+      postalCode: "",
+   });
+   const [submitting, setSubmitting] = useState(false);
 
    // Calculate Total Price
    const totalPrice = cartItems.reduce(
@@ -16,8 +29,45 @@ const Cart = () => {
       0
    );
 
+   const handleChange = (e) => {
+      const { name, value } = e.target;
+      setForm((prev) => ({ ...prev, [name]: value }));
+   };
+
+   const handleSubmit = async (e) => {
+      e.preventDefault();
+      if (cartItems.length === 0) {
+         toast.error("Your cart is empty");
+         return;
+      }
+      if (!form.name || !form.address || !form.phone) {
+         toast.error("Please fill name, address and phone");
+         return;
+      }
+      setSubmitting(true);
+      try {
+         const items = cartItems.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
+         const customer = {
+            name: form.name,
+            address: `${form.address}${form.city ? ", " + form.city : ""}${form.state ? ", " + form.state : ""}${form.postalCode ? " - " + form.postalCode : ""}`,
+            phone: form.phone,
+            altPhone: form.altPhone,
+            notes: form.notes,
+         };
+         const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:7000";
+         const { data } = await axios.post(`${baseURL}/api/orders`, { items, customer });
+         toast.success("Order placed! We will call you to reconfirm the order.");
+         window.location.href = "/success";
+      } catch (err) {
+         toast.error(err?.response?.data?.error || "Failed to place order");
+      } finally {
+         setSubmitting(false);
+      }
+   };
+
    return (
       <>
+         <Toaster position="top-center" />
          <Navbar />
 
          <main className="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8 space-y-10">
@@ -67,64 +117,38 @@ const Cart = () => {
                <section className="bg-gray-50 p-6 rounded-xl shadow-lg border border-gray-200">
                   <h2 className="text-xl font-semibold text-gray-800 mb-4">Checkout</h2>
 
-                  <form className="space-y-5">
-                     <input
-                        type="tel"
-                        placeholder="Phone number"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                     />
-                     <input
-                        type="text"
-                        placeholder="Street address"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                     />
+                  <form className="space-y-5" onSubmit={handleSubmit}>
+                     <input name="name" value={form.name} onChange={handleChange} type="text" placeholder="Full name" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                     <input name="phone" value={form.phone} onChange={handleChange} type="tel" placeholder="Phone number" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                     <input name="altPhone" value={form.altPhone} onChange={handleChange} type="tel" placeholder="Alternate phone number" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                     <input name="address" value={form.address} onChange={handleChange} type="text" placeholder="Street address" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
                      <div className="flex space-x-4">
-                        <input
-                           type="text"
-                           placeholder="City"
-                           className="w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                        />
-                        <input
-                           type="text"
-                           placeholder="State"
-                           className="w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                        />
+                        <input name="city" value={form.city} onChange={handleChange} type="text" placeholder="City" className="w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                        <input name="state" value={form.state} onChange={handleChange} type="text" placeholder="State" className="w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
                      </div>
-                     <input
-                        type="text"
-                        required="true"
-                        placeholder="Postal Code"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                     />
-                     <input
-                        type="text"
-                        placeholder="Country"
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                     />
+                     <input name="postalCode" value={form.postalCode} onChange={handleChange} type="text" placeholder="Postal Code" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                     <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="Delivery notes (optional)" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:outline-none" />
 
-                     <button
-                        type="submit"
-                        className="w-full py-3 mt-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg transition-colors duration-200"
-                     >
-                        Pay ₹{totalPrice.toFixed(2)}
-                     </button>
-                     <div className="flex justify-end gap-4">
+                     <p className="text-sm text-gray-600">After order placed, we will call you to reconfirm the order.</p>
+
+                     <div className="flex justify-end gap-4 mt-2">
                <Link to="/menu">
                   <button
                      type="button"
-                     className="px-4 py-2 text-sm font-medium border border-gray-800 text-gray-800 rounded-lg hover:bg-gray-100 transition"
+                     style={{ background: "#8b221c" }}
+                     className="px-4 py-2 text-sm font-medium border border-gray-800 text-white rounded-lg hover:bg-gray-100 transition"
                   >
                      Back to shop
                   </button>
                </Link>
-               <Link to="/success">
-                  <button
-                     type="button"
-                     className="px-4 py-2 text-sm font-medium bg-yellow hover:bg-yellow-500 text-black rounded-lg transition"
+               <button
+                  disabled={submitting}
+                  style={{ background: "#8b221c" }}
+                  type="submit"
+                  className="px-4 py-2 text-sm font-medium border border-gray-800 text-white rounded-lg hover:bg-gray-100 transition"
                   >
-                     Checkout
-                  </button>
-               </Link>
+                  Place Order ₹{totalPrice.toFixed(2)}
+               </button>
             </div>
                   </form>
                </section>

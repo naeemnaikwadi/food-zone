@@ -12,6 +12,7 @@ import Menu from "./pages/Menu";
 import Cart from "./pages/Cart";
 import SignIn from "./pages/SignIn";
 import Success from "./pages/Success";
+import Admin from "./pages/Admin";
 
 const App = () => {
    return (
@@ -22,6 +23,7 @@ const App = () => {
             <Route exact path="/menu" element={<Menu />} />
             <Route exact path="/cart" element={<Cart />} />
             <Route exact path="/signIn" element={<SignIn />} />
+            <Route exact path="/admin" element={<Admin />} />
             <Route exact path="/*" element={<Error />} />
             <Route
                exact

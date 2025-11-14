@@ -11,7 +11,7 @@ const Footer = () => {
                   <a href="#">
                      <div className="inline-flex items-center">
                         <span className="ml-4 text-lg font-bold">
-                           Meraki <span className="text-yellow uppercase">Bistor</span>
+                           <span className="text-blue">Meraki</span> <span className="text-red uppercase">Bistro</span>
                         </span>
                      </div>
                   </a>
@@ -51,7 +51,7 @@ const Footer = () => {
                <div className="w-auto p-8">
                   <div className="-m-1.5 flex flex-wrap">
                      <div className="w-auto p-1.5">
-                        <a href="https://www.facebook.com/mohitmaithanii">
+                        <a href="/">
                            <div className="flex items-center justify-center w-8 h-8 border border-gray-300 rounded-full hover:border-gray-400">
                               <svg
                                  width="8"
@@ -67,7 +67,7 @@ const Footer = () => {
                         </a>
                      </div>
                      <div className="w-auto p-1.5">
-                        <a href="https://twitter.com/mohitmaithaniii">
+                        <a href="/">
                            <div className="flex items-center justify-center w-8 h-8 border border-gray-300 rounded-full hover:border-gray-400">
                               <svg
                                  width="14"
@@ -83,7 +83,7 @@ const Footer = () => {
                         </a>
                      </div>
                      <div className="w-auto p-1.5">
-                        <a href="https://www.instagram.com/mohitmaithanii/">
+                        <a href="/">
                            <div className="flex items-center justify-center w-8 h-8 border border-gray-300 rounded-full hover:border-gray-400">
                               <svg
                                  width="16"

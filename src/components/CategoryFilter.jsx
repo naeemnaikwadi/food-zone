@@ -25,8 +25,8 @@ const CategoryFilter = ({ categories, selectedCategory, onCategoryChange }) => {
               transition-all duration-300
               ${
                 selectedCategory === category
-                  ? "bg-yellow-500 text-black  shadow-md scale-[1.02]"
-                  : "bg-gray-100 text-gray-700 hover:bg-yellow-100"
+                  ? "bg-blue text-black shadow-md scale-[1.02]"
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }
             `}
           >

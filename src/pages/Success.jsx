@@ -12,14 +12,14 @@ const Success = () => {
    return (
       <div className="flex items-center justify-center h-screen">
          {loading ? (
-            <PropagateLoader color="#ffb703" />
+            <PropagateLoader color="#008ed3" />
          ) : (
             <div className="text-center ">
-               <h1 className="mb-2 text-xl font-semibold text-yellow">
+               <h1 className="mb-2 text-xl font-semibold text-blue">
                   Order Successful!
                </h1>
                <p className="text-sm lg:text-lg">
-                  Your Order has been Successfully placed
+                  Your order has been successfully placed. We will call you to reconfirm the order.
                </p>
             </div>
          )}

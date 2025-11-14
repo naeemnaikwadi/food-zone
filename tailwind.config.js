@@ -5,7 +5,9 @@ export default {
       extend: {},
       colors: {
          white: "#ffffff",
-         yellow: "#ffb703",
+         // Brand colors: blue primary, red accent
+         blue: "#008ed3",
+         red: "#8a281e",
          black: "#000000",
          gray: "#e5e5e5",
       },

@@ -7,22 +7,18 @@ const Hero = () => {
             <div className="flex flex-col justify-center px-4 py-12 md:py-16 lg:col-span-7 lg:gap-x-6 lg:px-6 lg:py-24 xl:col-span-6">
                <div className="flex items-center p-1 space-x-2 bg-gray-100 rounded-full max-w-max">
                   <div className="bg-white rounded-full ">
-                     <p className="text-sm font-medium">Let&apos;s eat</p>
                   </div>
-                  <p className="text-sm font-medium">
-                     Join our Food Zone &rarr;
-                  </p>
                </div>
                <h1 className="mt-8 text-3xl font-normal tracking-tight text-black md:text-4xl lg:text-6xl">
                   Order Your
-                  <div className="font-serif text-4xl font-bold text-yellow md:text-6xl">
+                  <div className="font-serif text-4xl font-bold text-Way Beyond the yellow md:text-6xl">
                      {" "}
                      Favourite Food
                   </div>
                </h1>
                <p className="mt-8 text-lg text-gray-700">
-                  "Satisfy your cravings, elevate your taste. Welcome to{" "}
-                  <span className="font-semibold text-yellow">Food Zone</span>,
+                  "Satisfy your cravings, elevate your taste. Welcome to {" "}
+                  <span className="font-semibold text-Way Beyond the yellow">Meraki Bistro</span>,
                   where every bite is a delight!"
                </p>
                {/* <form action="" className="flex items-start mt-8 space-x-2">
@@ -39,7 +35,8 @@ const Hero = () => {
                   <div>
                      <button
                         type="button"
-                        className="rounded-md bg-yellow px-3 py-2.5 text-sm font-semibold hover:text-white text-black shadow-sm hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+                        className="rounded-md bg-Way Beyond the yellow px-3 py-2.5 text-sm font-semibold hover:text-white text-white shadow-sm hover:bg-Way Beyond the yellow"
+                     >
                         Search
                      </button>
                   </div>

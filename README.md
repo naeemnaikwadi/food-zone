@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Food Zone
 
 Food Zone UI is a user interface project aimed at providing a visually appealing and user-friendly front end for a food-related application. It incorporates various technologies such as React.js, Tailwind CSS, and Redux Toolkit to create a seamless and interactive experience for users.
@@ -110,3 +111,7 @@ Special thanks to the creators and contributors of React.js, Tailwind CSS, and R
 - [javascript Learning](https://github.com/mohitmaithanii/JavaScript-Learning)
 - [javascript Beginner Projects](https://github.com/mohitmaithanii/Beginner-Javascript-Projects)
 - [react Learning](https://github.com/mohitmaithanii/React-Learning)
+=======
+# E-commerce-
+A modern, responsive E-Commerce website built with React, Tailwind CSS, and React Router. Features include product listings, category filtering, shopping cart, and a seamless user experience across all devices.
+>>>>>>> 6798bd632fc44814bd27eaf1bd656b46aa05829e

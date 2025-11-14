@@ -19,7 +19,7 @@ const Error = () => {
                   <p className="mt-6 text-sm font-semibold text-black">
                      404 error
                   </p>
-                  <h1 className="mt-3 text-2xl font-semibold text-yellow md:text-3xl">
+                  <h1 className="mt-3 text-2xl font-semibold text-blue md:text-3xl">
                      We can&apos;t find that page
                   </h1>
                   <p className="mt-4 text-gray-500">
@@ -35,7 +35,7 @@ const Error = () => {
                      </button>
                      <button
                         type="button"
-                        className="px-3 py-2 text-sm font-semibold text-black rounded-md shadow-sm bg-yellow hover:bg-black/80 hover:text-white ">
+                        className="px-3 py-2 text-sm font-semibold text-black rounded-md shadow-sm bg-blue hover:bg-black/80 hover:text-white ">
                         Contact us
                      </button>
                   </div>
